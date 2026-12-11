@@ -1,36 +1,7 @@
 import numpy as np
 
-def load_data():
-    """
-    load data function
-    """
 
-    # a. allocate data container
-    data = {}
-
-    # b. fill 
-    data['GDP'] = np.array([1.0, 2.0, 3.0, 4.0, 5.0])
-
-    return data
-
-def process_data(data):
-    """
-    process data function
-    """
-
-    # a. verify data
-    assert 'GDP' in data, "Data must contain 'GDP' key"
-
-    # b. take log
-    for k in ['GDP']:
-        
-        v = data[k]
-        data[f'log_{k}'] = np.log(v)
-
-    return data
-
-
-def simulate_wealth(age_shares, wealth_percentiles, n=10_000, seed=42):
+def simulate_wealth(age_shares, wealth_percentiles, rng, n=10_000):
     """Simulate an economy of n adults and assign wealth in two ways.
 
     Parameters
@@ -40,10 +11,10 @@ def simulate_wealth(age_shares, wealth_percentiles, n=10_000, seed=42):
     wealth_percentiles : array-like, shape (8, 99)
         Wealth thresholds P1..P99 in DKK; one row per age group, same
         order as age_shares. Column 0 is P1 and column 49 is P50.
+    rng : numpy.random.Generator
+        Random number generator supplied by the notebook.
     n : int
         Number of simulated adults.
-    seed : int
-        Seed for numpy's random number generator.
 
     Returns
     -------
@@ -57,7 +28,6 @@ def simulate_wealth(age_shares, wealth_percentiles, n=10_000, seed=42):
     """
     age_shares = np.asarray(age_shares, dtype=float)
     wealth_percentiles = np.asarray(wealth_percentiles, dtype=float)
-    rng = np.random.default_rng(seed)
 
     # Age groups: split [0, 1) into intervals with lengths equal to the shares.
     u = rng.uniform(0, 1, size=n)
